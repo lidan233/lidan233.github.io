@@ -16,7 +16,7 @@ publishDate: "2025-03-01T00:00:00Z"
 publication_types: ["article"]
 publication: "CVPR 2025"
 links:
-url_pdf: https://lidan233.github.io/static/papers/main.pdf
+url_pdf: https://lidan233.github.io/caddreamer/static/papers/main.pdf
 url_project: https://lidan233.github.io/caddreamer/
 projects:
 - internal-project
