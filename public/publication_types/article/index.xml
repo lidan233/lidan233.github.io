@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Article | Yuan Li&#39;s Homepage</title>
+    <link>http://localhost:1313/publication_types/article/</link>
+      <atom:link href="http://localhost:1313/publication_types/article/index.xml" rel="self" type="application/rss+xml" />
+    <description>Article</description>
+    <generator>Hugo Blox Builder (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Mon, 07 Apr 2025 00:00:00 +0000</lastBuildDate>
+    <image>
+      <url>http://localhost:1313/media/icon_hu7729264130191091259.png</url>
+      <title>Article</title>
+      <link>http://localhost:1313/publication_types/article/</link>
+    </image>
+    
+    <item>
+      <title>SIGraph: Saliency Image-Graph Network for Retinal Disease Classification in Fundus Image</title>
+      <link>http://localhost:1313/publication/conference_paper1/</link>
+      <pubDate>Mon, 07 Apr 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/publication/conference_paper1/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>CADDreamer: CAD Object Generation from Single-view Images</title>
+      <link>http://localhost:1313/publication/conference_paper0/</link>
+      <pubDate>Sat, 01 Mar 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/publication/conference_paper0/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>MSFormer: A Skeleton-multiview Fusion Method For Tooth Instance Segmentation</title>
+      <link>http://localhost:1313/publication/preprint/</link>
+      <pubDate>Sat, 01 Mar 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/publication/preprint/</guid>
+      <description></description>
+    </item>
+    
+  </channel>
+</rss>

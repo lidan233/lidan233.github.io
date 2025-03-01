@@ -1,17 +1,17 @@
 ---
 # Display name
-title: 吳健雄
+title: Yuan Li
 
 # Name pronunciation (optional)
-name_pronunciation: Chien Shiung Wu
+name_pronunciation: You-ahn Lee
 
 # Full name (for SEO)
-first_name: Shiung Wu
-last_name: Chien
+first_name: Yuan
+last_name: Li
 
 # Status emoji
 status:
-  icon: ☕️
+  icon: 🐞
 
 # Is this the primary user of the site?
 superuser: true
@@ -20,167 +20,102 @@ superuser: true
 highlight_name: true
 
 # Role/position/tagline
-role: Chief Scientist
+role: PhD student
 
 # Organizations/Affiliations to display in Biography blox
 organizations:
-  - name: OpenAI
-    url: https://openai.com/
+  - name: UT Dallas
+    url: https://utdallas.edu/
 
-# Social network links
-# Need to use another icon? Simply download the SVG icon to your `assets/media/icons/` folder.
+
 profiles:
   - icon: at-symbol
-    url: 'mailto:your-email@example.com'
+    url: 'Li.Yuan@utdallas.edu'
     label: E-mail Me
-  - icon: brands/x
-    url: https://twitter.com/GetResearchDev
-  - icon: brands/instagram
-    url: https://www.instagram.com/
   - icon: brands/github
-    url: https://github.com/gcushen
-  - icon: brands/linkedin
-    url: https://www.linkedin.com/
+    url: https://github.com/lidan233
   - icon: academicons/google-scholar
     url: https://scholar.google.com/
-  - icon: academicons/orcid
-    url: https://orcid.org/
+
 
 interests:
-  - Artificial Intelligence
-  - Computational Linguistics
-  - Information Retrieval
+  - Geometry Processing
+  - Computer Graphics
+  - Geometric Problems in medical and scientific applications
 
 education:
-  - area: PhD Artificial Intelligence
-    institution: Stanford University
-    date_start: 2016-01-01
-    date_end: 2020-12-31
+  - area: BSc at CSU (China)
+    institution: Supervised by Prof. Haifeng Li
+    date_start: 2016-09-01
+    date_end: 2020-07-01
     summary: |
-      Thesis on _Why LLMs are awesome_. Supervised by [Prof Joe Smith](https://example.com). Presented papers at 5 IEEE conferences with the contributions being published in 2 Springer journals.
-    button:
-      text: 'Read Thesis'
-      url: 'https://example.com'
-  - area: MEng Artificial Intelligence
-    institution: Massachusetts Institute of Technology
-    date_start: 2016-01-01
-    date_end: 2020-12-31
+      Using Ricci flow to Solve Geometric Problems in GIS. Supervised by [Prof Haifeng Li](https://scholar.google.com/citations?user=51p_SJAAAAAJ&hl=zh-CN). Graduate with the award "Outstanding Graduate Student of Hunan Province".
+  - area: Master at ZJU (CAD&CG lab)
+    institution: Supervised by Prof. Yubo Tao and Hai Lin
+    date_start: 2020-01-01
+    date_end: 2023-12-31
     summary: |
-      GPA: 3.8/4.0
+      Using GNNs to solve geometry problems in medical and scientific applications.  Presented papers as the first author and co-author at IJCAI and CGF.
+  - area: PhD student at UT dallas
+    institution: Supervised by Prof. Xiaohu Guo
+    date_start: 2023-12-31
+    summary: |
+      Striving for the vision of geometric processing: building a static 3D world in computers at the lowest cost. Supervised by [Prof Xiaohu Guo](https://personal.utdallas.edu/~xguo/). Presented papers as the first author or co-first author at CVPR and AAAI.
 
-      Courses included:
-      - lorem ipsum dolor sit amet, consectetur adipiscing elit
-      - lorem ipsum dolor sit amet, consectetur adipiscing elit
-      - lorem ipsum dolor sit amet, consectetur adipiscing elit
-  - area: BSc Artificial Intelligence
-    institution: Massachusetts Institute of Technology
-    date_start: 2016-01-01
-    date_end: 2020-12-31
-    summary: |
-      GPA: 3.4/4.0
-      
-      Courses included:
-      - lorem ipsum dolor sit amet, consectetur adipiscing elit
-      - lorem ipsum dolor sit amet, consectetur adipiscing elit
-      - lorem ipsum dolor sit amet, consectetur adipiscing elit
+
+
 work:
-  - position: Director of Cloud Infrastructure
-    company_name: GenCoin
-    company_url: ''
-    company_logo: ''
-    date_start: 2021-01-01
-    date_end: ''
-    summary: |2-
-      Responsibilities include:
-      - lorem ipsum dolor sit amet, consectetur adipiscing elit
-      - lorem ipsum dolor sit amet, consectetur adipiscing elit
-      - lorem ipsum dolor sit amet, consectetur adipiscing elit
-  - position: Backend Software Engineer
-    company_name: X
-    company_url: ''
-    company_logo: ''
-    date_start: 2016-01-01
-    date_end: 2020-12-31
+  - position: Machine Learning Engineer
+    company_name: JD.com, Inc
+    company_url: 'https://en.wikipedia.org/wiki/JD.com'
+    company_logo: 'https://upload.wikimedia.org/wikipedia/en/c/c4/JD.com_logo.png'
+    date_start: 2023-04-30
+    date_end: 2023-11-16
     summary: |
       Responsibilities include:
-      - Migrated infrastructure to a new data center
-      - lorem ipsum dolor sit amet, consectetur adipiscing elit
-      - lorem ipsum dolor sit amet, consectetur adipiscing elit
-
+      - Using GNNs to Improve Customer Conversion Rates in Recommendation Systems
+      - Supervised by [Prof. Desheng Zhang](https://people.cs.rutgers.edu/~dz220/)
+  - position: Machine Learning Engineer
+    company_name: i-Align
+    company_url: 'https://www.i-align.com/'
+    company_logo: 'https://www.i-align.com/img/logo.png'
+    date_start: 2020-07-23
+    date_end: 2023-01-25
+    summary: |
+      Responsibilities include:
+      - Developing Dental Mesh Segmentation Algorithms.
+      - One paper is published at Computer Graphics Forum (CGF), and another is under review.
 # Skills
 # Add your own SVG icons to `assets/media/icons/`
 skills:
   - name: Technical Skills
     items:
-      - name: Python
-        description: ''
-        percent: 80
+      - name: Python, PyTorch, TensorFlow
+        description: 'Proficient in using PyTorch and TensorFlow. Enjoy using Python as a glue language to build user-friendly and high-performance systems.'
+        percent: 90
         icon: code-bracket
-      - name: Data Science
-        description: ''
+      - name: Geometric Processing
+        description: 'Familiar with the algorithms of geometric processing.'
         percent: 100
         icon: chart-bar
-      - name: SQL
-        description: ''
-        percent: 40
-        icon: circle-stack
   - name: Hobbies
     color: '#eeac02'
     color_border: '#f0bf23'
     items:
-      - name: Hiking
-        description: ''
-        percent: 60
-        icon: person-simple-walk
-      - name: Cats
-        description: ''
+      - name: seeking tools to enhance work efficiency
+        description: 'I recommend using Tailscale to set up a virtual private network and deploying RustDesk on one computers in this network. It is faster, more stable, and free compared to alternatives like AnyDesk.'
         percent: 100
-        icon: cat
-      - name: Photography
-        description: ''
-        percent: 80
-        icon: camera
+        icon: person-simple-walk
 
-languages:
-  - name: English
-    percent: 100
-  - name: Chinese
-    percent: 75
-  - name: Portuguese
-    percent: 25
 
-# Awards.
-#   Add/remove as many awards below as you like.
-#   Only `title`, `awarder`, and `date` are required.
-#   Begin multi-line `summary` with YAML's `|` or `|2-` multi-line prefix and indent 2 spaces below.
-awards:
-  - title: Neural Networks and Deep Learning
-    url: https://www.coursera.org/learn/neural-networks-deep-learning
-    date: '2023-11-25'
-    awarder: Coursera
-    icon: coursera
-    summary: |
-      I studied the foundational concept of neural networks and deep learning. By the end, I was familiar with the significant technological trends driving the rise of deep learning; build, train, and apply fully connected deep neural networks; implement efficient (vectorized) neural networks; identify key parameters in a neural network’s architecture; and apply deep learning to your own applications.
-  - title: Blockchain Fundamentals
-    url: https://www.edx.org/professional-certificate/uc-berkeleyx-blockchain-fundamentals
-    date: '2023-07-01'
-    awarder: edX
-    icon: edx
-    summary: |
-      Learned:
-      - Synthesize your own blockchain solutions
-      - Gain an in-depth understanding of the specific mechanics of Bitcoin
-      - Understand Bitcoin’s real-life applications and learn how to attack and destroy Bitcoin, Ethereum, smart contracts and Dapps, and alternatives to Bitcoin’s Proof-of-Work consensus algorithm
-  - title: 'Object-Oriented Programming in R'
-    url: https://www.datacamp.com/courses/object-oriented-programming-with-s3-and-r6-in-r
-    certificate_url: https://www.datacamp.com
-    date: '2023-01-21'
-    awarder: datacamp
-    icon: datacamp
-    summary: |
-      Object-oriented programming (OOP) lets you specify relationships between functions and the objects that they can act on, helping you manage complexity in your code. This is an intermediate level course, providing an introduction to OOP, using the S3 and R6 systems. S3 is a great day-to-day R programming tool that simplifies some of the functions that you write. R6 is especially useful for industry-specific analyses, working with web APIs, and building GUIs.
 ---
 
 ## About Me
 
-Chien Shiung Wu is a professor of artificial intelligence at the Stanford AI Lab. Her research interests include distributed robotics, mobile computing and programmable matter. She leads the Robotic Neurobiology group, which develops self-reconfiguring robots, systems of self-organizing robots, and mobile sensor networks.
+Hi, I'm Yuan Li, a PhD student at UT Dallas specializing in geometry processing, computer graphics, and solving geometric challenges in medical and scientific applications. My work has been published in CVPR, AAAI, IJCAI, and CGF. I hold a Master’s degree from Zhejiang University, where I leveraged Graph Neural Networks (GNNs) for complex geometric problems, and a Bachelor’s from Central South University, where I explored Ricci flow to solve geometric problems in GIS.
+
+I am actively seeking internship opportunities in AIGC and AI for Science.
+
+
+
+
