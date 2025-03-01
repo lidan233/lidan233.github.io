@@ -1,27 +1,356 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CADDreamer: CAD Object Generation from Single-view Images</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Deformable Neural Radiance Fields creates free-viewpoint portraits (nerfies) from casually captured videos.">
+  <meta name="keywords" content="Nerfies, D-NeRF, NeRF">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CADDreamer: CAD object Generation from Single-view Images</title>
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <h1>CADDreamer</h1>
-            <h2>CAD Object Generation from Single-view Images</h2>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="https://lidan233.github.io">
+      <span class="icon">
+          <i class="fas fa-home"></i>
+      </span>
+      </a>
+
+    </div>
+
+  </div>
+</nav>
+
+
+
+<section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-2 publication-title"> CADDreamer: CAD object Generation from Single-view Images</h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                Yuan Li<Link:im></Link:im><sup>1</sup>,
+              </span>
+              <span class="author-block">
+                Cheng Lin<sup>2</sup>,
+              </span>
+              <span class="author-block">
+                Yuan Liu<sup>3</sup>,
+              </span>
+              <span class="author-block">
+                Xiaoxiao Long<sup>4</sup>,
+              </span>
+              <span class="author-block">
+                Chenxu Zhang<sup>6</sup>,
+              </span>
+              <span class="author-block">
+                Ningna Wang<sup>1</sup>
+              <span>
+              <span class="author-block">
+                Xin Li<sup>5</sup>
+              <span>
+              <span class="author-block">
+                Wenping Wang<sup>5</sup>
+              <span>
+              <span class="author-block">
+                Xiaohu Guo<sup>1</sup>
+              <span>
+            </div>
+                
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>1</sup>The University of Texas at Dallas, 
+              <sup>2</sup>The University of Hong Kong, 
+              <sup>3</sup>The Hong Kong University of Science and Technology,
+              <sup>4</sup>Nanjing University,
+              <sup>5</sup>Texas A&M University</span>
+              <sup>6</sup>Bytedance</span>
+            </div>
+  
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <!-- PDF Link. -->
+                <span class="link-block">
+                  <a href="./static/papers/main.pdf"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://lidan233.github.io/caddreamer"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                        <i class="ai ai-arxiv"></i>
+                    </span>
+                    <span>arXiv (Coming Soon)</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                    <a href="./static/videos/CADDreamer-Video.mp4"
+                       class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon">
+                          <i class="fab fa-youtube"></i>
+                      </span>
+                      <span>Video</span>
+                    </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://github.com/lidan233/"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                        <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code (Coming Soon)</span>
+                    </a>
+                </span>
+              </div>
+  
+            </div>
+          </div>
         </div>
-    </header>
-    
-    <!-- Your content here -->
-    
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 CADDreamer Research Team</p>
+      </div>
+    </div>
+ </section>
+
+
+
+
+
+ <div class="container">
+    <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <img src="./static/images/pipeline.jpg" alt="method" height="100%">
+          <h2 class="subtitle has-text-centered">
+            <span class="dnerf"> Pipline of our CADDreamer
+          </h2>
         </div>
+      </div>
+     </div>
+    </section>
+    
+                 
+                  
+    <section class="section">
+      <div class="container is-max-desktop">
+        <!-- Abstract. -->
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>
+                Diffusion-based 3D generation has made remarkable progress in recent years. However, existing 3D generative models often produce overly dense and unstructured meshes, which stand in stark contrast to the compact, structured, and sharply-edged Computer-Aided Design (CAD) models crafted by human designers. To address this gap, we introduce CADDreamer, a novel approach for generating boundary representations (B-rep) of CAD objects from a single image. 
+                CADDreamer employs a primitive-aware multi-view diffusion model that captures both local geometric details and high-level structural semantics during the generation process. By encoding primitive semantics into the color domain, the method leverages the strong priors of pre-trained diffusion models to align with well-defined primitives. This enables the inference of multi-view normal maps and semantic maps from a single image, facilitating the reconstruction of a mesh with primitive labels. 
+                Furthermore, we introduce geometric optimization techniques and topology-preserving extraction methods to mitigate noise and distortion in the generated primitives. These enhancements result in a complete and seamless B-rep of the CAD model. Experimental results demonstrate that our method effectively recovers high-quality CAD objects from single-view images. Compared to existing 3D generation techniques, the B-rep models produced by CADDreamer are compact in representation, clear in structure, sharp in edges, and watertight in topology.
+              </p>
+            </div>
+          </div>
+        </div>
+        <!--/ Abstract. -->
+      </div>
+    </section>
+    
+ 
+     <section class="section">
+      <div class="container is-max-desktop">
+        <br>
+        <div id="video-container" style="text-align: center;">
+          <iframe width="640" height="360" src="./static/videos/CADDreamer-Video.mp4" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <br>
+      </div>
+    </section>
+    
+    <!-- 视频滚动 -->
+    <section class="section">
+     <div class="container is-max-desktop">
+     <h3 class="title is-4 has-text-centered">Comparison with Other Generation Methods on Synthetic data</h3>
+            <div class="content has-text-justified">
+            </div>
+      <div class="articlecontrainer">
+      <br>
+      <div class="container">
+        <section class="exp1">
+          <div class="container is-max-desktop">
+            <div class="exp1-body">
+              <img src="./static/images/exp1.jpg" alt="method" height="100%" style="clip-path: inset(2px);">
+              <h2 class="subtitle has-text-centered">
+                The segmentation results and reconstructed B-rep models on synthetic image. 
+                Red 
+                <span style="color: red; display: inline-block; width: 15px; height: 15px; border-radius: 50%; background-color: red;"></span> 
+                represents segmentation boundaries and edges of B-rep objects. 
+                Other colors represents different primitives:
+                plane
+                <span style="color: green; display: inline-block; width: 15px; height: 15px; border-radius: 50%; background-color: green;"></span>, 
+                cylinder 
+                <span style="color: blue; display: inline-block; width: 15px; height: 15px; border-radius: 50%; background-color: blue;"></span>,
+                sphere 
+                <span style="color: magenta; display: inline-block; width: 15px; height: 15px; border-radius: 50%; background-color: magenta;"></span>, 
+                torus 
+                <span style="color: cyan; display: inline-block; width: 15px; height: 15px; border-radius: 50%; background-color: cyan;"></span>, 
+                and cone 
+                <span style="color: yellow; display: inline-block; width: 15px; height: 15px; border-radius: 50%; background-color: yellow;"></span>. 
+              </h2>
+            </div>
+          </div>
+         </div>
+        </section>
+    <script src="./static/js/compare_1.js"></script>
+     </div>
+    </section>
+    
+    <section class="section">
+        <div class="container is-max-desktop">
+        <h3 class="title is-4 has-text-centered">Comparison with Other Generation Methods on Real data</h3>
+               <div class="content has-text-justified">
+               </div>
+         <div class="articlecontrainer">
+         <br>
+         <div class="container">
+           <section class="exp1">
+             <div class="container is-max-desktop">
+               <div class="exp1-body">
+                 <img src="./static/images/exp2.jpg" alt="method" height="100%" style="clip-path: inset(2px);">
+                 <h2 class="subtitle has-text-centered">
+                    The segmentation results and reconstructed B-rep models on real image. 
+                    Red 
+                    <span style="color: red; display: inline-block; width: 15px; height: 15px; border-radius: 50%; background-color: red;"></span> 
+                    represents segmentation boundaries and edges of B-rep objects. 
+                    Other colors represents different primitives:
+                    plane
+                    <span style="color: green; display: inline-block; width: 15px; height: 15px; border-radius: 50%; background-color: green;"></span>, 
+                    cylinder 
+                    <span style="color: blue; display: inline-block; width: 15px; height: 15px; border-radius: 50%; background-color: blue;"></span>,
+                    sphere 
+                    <span style="color: magenta; display: inline-block; width: 15px; height: 15px; border-radius: 50%; background-color: magenta;"></span>, 
+                    torus 
+                    <span style="color: cyan; display: inline-block; width: 15px; height: 15px; border-radius: 50%; background-color: cyan;"></span>, 
+                    and cone 
+                    <span style="color: yellow; display: inline-block; width: 15px; height: 15px; border-radius: 50%; background-color: yellow;"></span>. 
+                   </h2>
+               </div>
+             </div>
+            </div>
+           </section>
+       <script src="./static/js/compare_1.js"></script>
+        </div>
+       </section>
+    
+    
+    <section class="section">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column is-full-width">
+            <h2 class="title is-3">Related Links. </h2>
+            <div class="content has-text-justified">
+              <p>
+                <a href="https://github.com/xxlong0/Wonder3D">Wonder3D</a>: Single Image to 3D using Cross-Domain Diffusion
+              <p>
+                <a href="https://github.com/alessandro-gentilini/Efficient-RANSAC-for-Point-Cloud-Shape-Detection">RANSAC</a>: Efficient RANSAC for Point Cloud Shape Detection
+              <p>
+                <a href="https://github.com/liuyuan-pal/SyncDreamer">SyncDreamer</a>: Generating Multiview-consistent Images from a Single-view Image
+              <p>
+            </div>
+            <div class="content has-text-justified">
+                <p>
+                    Similar to Wonder3D, we input multi-view normal maps into the NeuS to achieve high-quality 3D shape reconstruction. 
+                    Since texture reconstruction is beyond the scope of our research, we have removed the color inputs and associated loss functions.    
+                </p>
+            </div>
+          </div>
+        </div>    
+      </div>
+    </section>
+                            
+    
+    <section class="section" id="BibTeX">
+      <div class="container is-max-desktop content">
+        <h2 class="title">BibTeX</h2>
+        <p>If you find this work helpful, you can cite our paper as follows:</p>
+        <pre><code>
+        @misc{yuan2025CADDreamer,
+                title={CADDreamer: CAD object Generation from Single-view Images},
+                author={Yuan Li and Cheng Lin and Yuan Liu and Xiaoxiao Long and Chenxu Zhang and Ningna Wang and Xin Li and Wenping Wang and Xiaohu Guo},
+                year={2025}
+            }
+    </code></pre>
+      </div>
+    </section>
+                  
+    <section class="section" id="Contact">
+      <hr>
+      <div class="container is-max-desktop content">
+        <p>If you have any questions or feedbacks, please contact Yuan Li (<a href="Li.Yuan@utdallas.edu">Li.Yuan@utdallas.edu</a>).</p>
+      </div>
+    </section>
+                  
+    <footer class="footer">
+      <div class="container">
+    
+        <div class="columns is-centered">
+          <div class="column is-8">
+            <div class="content">
+              <p>
+                This website is licensed under a <a rel="license"
+                                                    href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+                Commons Attribution-ShareAlike 4.0 International License</a>.
+              </p>
+              <p>
+                This website is partially borrowed from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
     </footer>
+                  
     
-    <script src="js/main.js"></script>
-</body>
-</html>
+    
+    </body>
+    </html>
+    

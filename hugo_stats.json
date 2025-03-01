@@ -75,7 +75,6 @@
       "article-header-caption",
       "article-metadata",
       "aspect-video",
-      "author-notes",
       "avatar",
       "avatar-emoji",
       "avatar-wrapper",
@@ -162,9 +161,7 @@
       "description",
       "duration-500",
       "fa-file-alt",
-      "fa-info-circle",
       "far",
-      "fas",
       "featured-image",
       "featured-image-wrapper",
       "fill-current",
@@ -282,6 +279,7 @@
       "ltr:text-right",
       "m-1",
       "m-w-[130px]",
+      "map-container",
       "markmap",
       "max-h-[calc(100vh-var(--navbar-height)-env(safe-area-inset-bottom))]",
       "max-lg:[transform:translate3d(0,-100%,0)]",
@@ -507,8 +505,9 @@
       "TableOfContents",
       "about-me",
       "callouts",
-      "chart-843269157",
+      "chart-975843216",
       "charts",
+      "clustrmaps",
       "code",
       "crowd-funded-open-source-software",
       "data-frames",
@@ -552,7 +551,8 @@
       "themes",
       "todo-lists",
       "top",
-      "video"
+      "video",
+      "visitor-map"
     ]
   }
 }

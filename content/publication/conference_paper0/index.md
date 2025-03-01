@@ -16,8 +16,8 @@ publishDate: "2025-03-01T00:00:00Z"
 publication_types: ["article"]
 publication: "CVPR 2025"
 links:
-url_pdf: https://aaai.org/wp-content/uploads/2025/01/AAAI-25-Poster-Schedule_2025-01-22_Thursday-Only.pdf
-url_project: ''
+url_pdf: https://lidan233.github.io/static/papers/main.pdf
+url_project: https://lidan233.github.io/caddreamer/
 projects:
 - internal-project
 slides: example
