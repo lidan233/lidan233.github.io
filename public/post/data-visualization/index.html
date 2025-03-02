@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- This site was created with Hugo Blox. https://hugoblox.com -->
-<!-- Last Published: March 2, 2025 --><html lang="en-us" dir="ltr"
+<!-- Last Published: March 3, 2025 --><html lang="en-us" dir="ltr"
       data-wc-theme-default="system">
   
 <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
@@ -1096,7 +1096,7 @@
 
 
 
-<div id="chart-975843216" class="chart"></div>
+<div id="chart-468193572" class="chart"></div>
 <script>
   async function fetchChartJSON() {
     console.debug('Hugo Blox fetching chart JSON...')
@@ -1114,7 +1114,7 @@
 
       fetchChartJSON().then(chart => {
         console.debug('Plotting chart...')
-        window.Plotly.newPlot('chart-975843216', chart.data, chart.layout, {responsive: true});
+        window.Plotly.newPlot('chart-468193572', chart.data, chart.layout, {responsive: true});
       });
     }, 500 );
   })();
@@ -1601,7 +1601,26 @@ Crash --> [*]
 
     </div>
     <div class="page-footer">
-      <div id="visitor-map" style="height: 500px; width: 100%;"></div>
+      <style>
+    .map-container {
+      width: 30%;   
+      height: auto;  
+      margin: 0 auto;  
+      overflow: hidden;
+    }
+    
+     
+    .map-container > div {
+      width: 100%;
+      height: 100%;
+      margin: 0 auto;  
+      display: block;  
+    }
+  </style>
+<div class="map-container">
+    <script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=jjYPPOPJpZ2QSc5xvXiIZtKxsiLUNtyLIxqzYx2aaZU&cl=ffffff&w=a">
+    </script>
+</div>
     </div>
 
     
