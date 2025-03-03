@@ -1,0 +1,29 @@
+<div id="visitorMap" style="height: 400px; width: 100%; border-radius: 8px;"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Initialize the map
+  var map = L.map('visitorMap').setView([20, 0], 2);
+  
+  // Add the tile layer (map style)
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom: 18
+  }).addTo(map);
+  
+  // Sample visitor data (in production, you would fetch this from your analytics API)
+  var visitorData = [
+    {location: [40.7128, -74.0060], count: 120, label: "New York"},
+    {location: [51.5074, -0.1278], count: 85, label: "London"},
+    {location: [48.8566, 2.3522], count: 73, label: "Paris"},
+    {location: [35.6762, 139.6503], count: 65, label: "Tokyo"},
+    {location: [-33.8688, 151.2093], count: 42, label: "Sydney"}
+  ];
+  
+  // Add markers for each visitor location
+  visitorData.forEach(function(visitor) {
+    var marker = L.marker(visitor.location).addTo(map);
+    marker.bindPopup("<b>" + visitor.label + "</b><br>Visitors: " + visitor.count);
+  });
+});
+</script>
