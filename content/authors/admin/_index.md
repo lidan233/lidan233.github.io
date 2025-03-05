@@ -35,7 +35,7 @@ profiles:
   - icon: brands/github
     url: https://github.com/lidan233
   - icon: academicons/google-scholar
-    url: https://scholar.google.com/
+    url: https://scholar.google.com/citations?user=6ai51UkAAAAJ
 
 
 interests:
