@@ -1,0 +1,302 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SuperVoxelGPT: Adaptive and Ordered 3D Tokenization for Autoregressive Shape Generation</title>
+<style>
+ :root{--ink:#0a1b3d;--body:#333f52;--dim:#6b7690;--acc:#E8871E;--blue:#3f6ea8;
+       --line:#e3e8f0;--bg:#fff}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--body);
+      font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+ .wrap{max-width:1080px;margin:0 auto;padding:0 26px}
+ a{color:var(--blue)}
+
+ /* header */
+ header{text-align:center;padding:54px 0 30px}
+ h1{font-size:40px;line-height:1.24;color:var(--ink);margin:0 0 6px;letter-spacing:-.6px;font-weight:800}
+ h1 .hl{color:var(--acc)}
+ .venue{font-size:15px;color:var(--dim);margin-bottom:20px;letter-spacing:.4px}
+ .authors{font-size:18px;margin:14px 0 4px;color:var(--ink)}
+ .authors sup{color:var(--acc);font-size:12px}
+ .affil{font-size:14.5px;color:var(--dim);line-height:1.7}
+ .btns{margin:26px 0 4px;display:flex;gap:11px;justify-content:center;flex-wrap:wrap}
+ .btn{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border-radius:30px;
+      background:var(--ink);color:#fff;text-decoration:none;font-size:15px;font-weight:600;
+      transition:transform .12s}
+ .btn:hover{transform:translateY(-1px)}
+ .btn.g{background:#42506b}
+ .btn.o{background:var(--acc)}
+
+ /* teaser + sections */
+ figure{margin:0 0 8px}
+ figure img{width:100%;display:block;border-radius:8px}
+ figcaption{font-size:14px;color:var(--dim);line-height:1.6;margin-top:9px;text-align:left}
+ figcaption b{color:var(--ink)}
+ section{padding:34px 0;border-top:1px solid var(--line)}
+ h2{font-size:26px;color:var(--ink);margin:0 0 16px;font-weight:800;letter-spacing:-.2px}
+ h3{font-size:18px;color:var(--ink);margin:26px 0 8px;font-weight:700}
+ p{margin:0 0 15px}
+
+ .tldr{background:#fbfcfe;border-left:4px solid var(--acc);padding:16px 22px;border-radius:0 8px 8px 0;
+       margin-bottom:20px}
+ .tldr p{margin:0;font-size:17px}
+ .tldr b{color:var(--ink)}
+
+ /* stat strip */
+ .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 6px}
+ .stat{text-align:center;padding:16px 8px;border:1px solid var(--line);border-radius:9px;background:#fcfdff}
+ .stat .v{font-size:29px;font-weight:800;color:var(--acc);line-height:1.15}
+ .stat .l{font-size:13px;color:var(--dim);margin-top:5px;line-height:1.4}
+
+ video{width:100%;border-radius:9px;display:block;background:#000}
+ .hero-video{margin:0 0 26px}
+ .hero-video figcaption{margin-top:10px}
+
+ table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 4px}
+ th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+ th:first-child,td:first-child{text-align:left}
+ thead th{color:var(--dim);font-size:13.5px;font-weight:700;border-bottom:2px solid var(--ink)}
+ tr.ours{background:#fff6ec;font-weight:700;color:var(--acc)}
+ tr.ours td{border-bottom:2px solid var(--ink)}
+ .tnote{font-size:13.5px;color:var(--dim);margin-top:8px}
+
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+ .steps{counter-reset:s;margin:4px 0 0;padding:0;list-style:none}
+ .steps li{counter-increment:s;position:relative;padding-left:42px;margin-bottom:15px;font-size:16px}
+ .steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:27px;height:27px;
+   border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-weight:800;
+   display:flex;align-items:center;justify-content:center}
+ .steps b{color:var(--ink)}
+
+ pre{background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:14px 16px;
+     overflow-x:auto;font-size:13.5px;line-height:1.6;color:#2c3murky}
+ pre{color:#38455c}
+ .lim{border-left:3px solid var(--line);padding:2px 0 2px 18px;margin:18px 0}
+ .lim .lt{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:5px}
+ .lim .ld{font-size:16px;line-height:1.68}
+ .limrow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0 22px}
+ .limrow figure{margin:0}
+ .limrow img{width:100%;border:1px solid var(--line);border-radius:7px;background:#fff}
+ .limrow figcaption{font-size:13.5px;color:var(--dim);margin-top:6px;text-align:center}
+ .limrow figcaption b{color:var(--ink)}
+ .lim .ref{font-size:14px;font-weight:600;color:var(--acc)}
+ @media(max-width:820px){.limrow{grid-template-columns:repeat(2,1fr)}}
+ footer{padding:32px 0 60px;color:var(--dim);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+ @media(max-width:820px){
+   h1{font-size:29px}.two{grid-template-columns:1fr}
+   .stats{grid-template-columns:repeat(2,1fr)}
+ }
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="venue">ECCV 2026</div>
+  <h1><span class="hl">SuperVoxelGPT</span>: Adaptive and Ordered 3D Tokenization<br>for Autoregressive Shape Generation</h1>
+  <div class="authors">
+    Yuan Li<sup>1,2</sup> &nbsp; Congyi Zhang<sup>1†</sup> &nbsp;
+    Xifeng Gao<sup>2†</sup> &nbsp; Xiaohu Guo<sup>1†</sup>
+  </div>
+  <div class="affil"><sup>1</sup>University of Texas at Dallas &nbsp;·&nbsp;
+    <sup>2</sup>LightSpeed &nbsp; <span style="opacity:.7">(† Corresponding authors)</span></div>
+  <div class="btns">
+    <a class="btn" href="assets/paper.pdf">📄 Paper</a>
+    <a class="btn" href="https://github.com/lidan233/SuperVoxelGPT">&lt;/&gt; Code</a>
+    <a class="btn o" href="#video">▶ Video</a>
+    <a class="btn" href="assets/poster.pdf">🖼 Poster</a>
+  </div>
+</header>
+
+<div id="video" class="hero-video">
+  <video controls preload="metadata" poster="assets/title.jpg">
+    <source src="assets/video.mp4" type="video/mp4">
+  </video>
+  <figcaption style="text-align:center">Full narrated overview — motivation, method, and results (3:36).</figcaption>
+</div>
+
+<figure>
+  <img src="assets/fig_teaser2.png" alt="SuperVoxelGPT teaser">
+  <figcaption><b>Adaptive supervoxel tokenization.</b> The shape itself decides where the tokens go —
+    fine cells where the geometry is detailed, coarse cells where it is smooth.</figcaption>
+</figure>
+
+
+
+<section>
+  <div class="tldr"><p><b>TL;DR</b> — Set-based tokenizers are compact but unordered; voxel grids are ordered
+    but redundant. SuperVoxelGPT resolves the trade-off with a <b>saliency-guided, deterministically ordered
+    supervoxel partition</b>, cutting sequence length to <b>12.8%</b> of uniform voxel tokenization while
+    matching state-of-the-art quality at full 1024³ — which is what makes
+    <b>high-resolution shape generation fast enough to be practical</b>.</p></div>
+
+  <div class="stats">
+    <div class="stat"><div class="v">12.8%</div><div class="l">of uniform voxel<br>sequence length</div></div>
+    <div class="stat"><div class="v">10×</div><div class="l">average speedup<br>over prior methods</div></div>
+    <div class="stat"><div class="v">1,048</div><div class="l">tokens per shape<br>at 1024³</div></div>
+    <div class="stat"><div class="v">4.6s</div><div class="l">generation time<br>per shape</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Abstract</h2>
+  <p>Autoregressive multimodal large language models (MLLMs) enable 3D generation but struggle to scale to
+  high-resolution shapes due to inadequate 3D tokenizations. Compact set-based representations discard
+  deterministic spatial ordering, leading to ambiguous sequence prediction, while uniform or octree-based
+  voxel grids preserve ordering at the cost of severe redundancy and excessively long sequences. This
+  structural trade-off limits stable and efficient autoregressive 3D generation.</p>
+  <p>We present <b>SuperVoxelGPT</b>, a representation-first framework that resolves this tension through
+  <i>adaptive and deterministically ordered supervoxel tokenization</i>. Given a prompt, we first predict a
+  coarse geometric saliency distribution and construct a shape-adaptive supervoxel partition using
+  saliency-guided centroidal Voronoi tessellation, allocating fine-grained cells to complex regions and
+  larger cells to smooth regions. Conditioned on this prompt and ordered supervoxel layout, we introduce a
+  SuperVoxelVAE and fine-tune a pretrained MLLM to autoregressively generate supervoxel tokens.</p>
+  <p>Experiments using Trellis-500K data show that SuperVoxelGPT reduces token sequence length to
+  <b>12.8%</b> of uniform voxel tokenization while achieving state-of-the-art generation quality and an
+  average <b>10× speedup</b> over prior methods.</p>
+</section>
+
+
+
+<section id="method">
+  <h2>Method</h2>
+  <p>Inference is three steps. The key move is the order: <b>the token budget is decided before the shape
+  exists</b> — saliency is predicted from the prompt alone, so the partition is available as a
+  conditioning signal rather than something recovered after generation.</p>
+
+  <figure>
+    <img src="assets/pipeline_figure.png" alt="SuperVoxelGPT pipeline at inference">
+    <figcaption><b>Overall pipeline at inference.</b> The three numbered stages correspond to the steps below.</figcaption>
+  </figure>
+
+  <h3 style="margin-top:28px">Inference procedure</h3>
+  <ol class="steps">
+    <li><b>Predict saliency.</b> From the prompt alone, before any geometry exists — so the token budget is
+      decided without first having to generate the whole shape.</li>
+    <li><b>Derive the partition by saliency-guided CVT.</b> Centroidal Voronoi tessellation turns that field
+      into supervoxels: dense cells on detailed regions, large cells on smooth ones. Being deterministic,
+      it also fixes a single valid reading order.</li>
+    <li><b>Generate with the MLLM.</b> Conditioned on the prompt and that ordered layout, a pretrained
+      multimodal LLM emits one token per supervoxel, which the SuperVoxelVAE decodes back to geometry —
+      and because the layout is known in advance, decoding runs in parallel.</li>
+  </ol>
+
+  <h3 style="margin-top:32px">Training procedure</h3>
+  <p>Training has two parts. We <b>first train the two VAEs</b> — the Saliency VQ-VAE and the SuperVoxelVAE —
+  so that each learns its own discrete vocabulary. We then <b>freeze them and train the two generators</b>
+  on top: a MaskGIT that predicts the saliency tokens from the prompt, and a fine-tuned Qwen2.5-0.5B that
+  emits the supervoxel tokens.</p>
+
+  <div style="margin-top:26px">
+    <figure><img src="assets/vae_figure.png" alt="Two VQ-VAEs and their token correspondence">
+      <figcaption><b>The two tokenizers.</b> Each VAE learns a discrete vocabulary: the <i>Saliency Volume VAE</i> maps a 64³ volume to 8×8×8×2 = <b>1,024 tokens</b>, and the <i>SuperVoxel VAE</i> maps the shape to <b>one token per supervoxel</b>. Both quantise with FSQ.</figcaption></figure>
+    </div>
+</section>
+
+<section id="results">
+  <h2>Results</h2>
+
+  <h3>Text-to-3D generation</h3>
+  <table>
+    <thead><tr><th>Method</th><th>CD<sub>L2</sub> ↓</th><th>PSNR ↑</th><th>ULIP-2 ↑</th><th>MCS ↑</th>
+      <th>Time (s) ↓</th><th>Resolution</th><th>Tokens ↓</th></tr></thead>
+    <tbody>
+      <tr><td>BrickGPT</td><td>0.0851</td><td>12.99</td><td>0.199</td><td>15.39</td><td>215.5</td><td>20³</td><td>179</td></tr>
+      <tr><td>OctGPT</td><td>0.0797</td><td>19.80</td><td>0.329</td><td>11.74</td><td>165.8</td><td>256³</td><td>47,783</td></tr>
+      <tr class="ours"><td>Ours</td><td>0.0134</td><td>32.05</td><td>0.469</td><td>44.19</td><td>4.48</td><td>1024³</td><td>1,065</td></tr>
+    </tbody>
+  </table>
+
+  <figure style="margin-top:16px"><img src="assets/fig_text2shape.png" alt="Text-to-shape gallery">
+    <figcaption><b>Text-to-3D generation.</b> Compared with BrickGPT and OctGPT against ground truth. The two baselines fail in opposite ways, and the comparison isolates why: BrickGPT works at 20³ with only 179 tokens, so its outputs are recognisable but blocky — the budget is small because the <i>resolution</i> is small. OctGPT spends 47,783 tokens at 256³ and still smooths away thin structure, because a uniform-ordered grid spends most of its sequence on flat regions. Ours uses <b>1,065 tokens at 1024³</b> — fewer than either, at sixteen times OctGPT's resolution — because the partition concentrates cells on spires, rigging and ornament and leaves smooth panels coarse.</figcaption></figure>
+
+  <h3>Image-to-3D generation</h3>
+  <table>
+    <thead><tr><th>Method</th><th>CD<sub>L2</sub> ↓</th><th>PSNR ↑</th><th>ULIP-2 ↑</th><th>MCS ↑</th>
+      <th>Time (s) ↓</th><th>Resolution</th><th>Tokens ↓</th></tr></thead>
+    <tbody>
+      <tr><td>CraftsMan3D</td><td>0.0252</td><td>22.90</td><td>0.448</td><td>37.85</td><td>7.92</td><td>512³</td><td>2,048</td></tr>
+      <tr><td>TRELLIS</td><td>0.0182</td><td>27.28</td><td>0.464</td><td>21.64</td><td>9.03</td><td>256³</td><td>8,147</td></tr>
+      <tr><td>Direct3D-S2</td><td>0.0168</td><td>26.14</td><td>0.461</td><td>33.17</td><td>137.20</td><td>1024³</td><td>55,420</td></tr>
+      <tr><td>TRELLIS2</td><td>0.0123</td><td><b>32.19</b></td><td><b>0.475</b></td><td><b>44.24</b></td><td>34.25</td><td>1024³</td><td>7,303</td></tr>
+      <tr class="ours"><td>Ours</td><td>0.0122</td><td>32.08</td><td>0.474</td><td>44.21</td><td>4.60</td><td>1024³</td><td>1,048</td></tr>
+    </tbody>
+  </table>
+  <div class="tnote">At matched quality with the strongest baseline (TRELLIS2), our sequences are
+    <b>7.0× shorter</b> and generation is <b>7.4× faster</b>, both at full 1024³ resolution.</div>
+
+  <figure style="margin-top:16px"><img src="assets/fig_image2shape.png" alt="Image-to-shape gallery">
+    <figcaption><b>Image-to-3D generation.</b> The same pipeline, conditioned on a single image instead of text. The interesting comparison here is with TRELLIS2, which reaches the same 1024³ and essentially the same quality (MCS 44.24 vs our 44.21) — the shapes are hard to tell apart, which is the point: we match it with <b>7.0× fewer tokens and 7.4× less time</b>. Direct3D-S2 shows the alternative cost of that resolution: 55,420 tokens and 137s per shape. Note also that saliency is predicted <i>from the image alone</i>, before any geometry exists, so the budget is allocated without first generating the whole shape.</figcaption></figure>
+</section>
+
+<section id="ablation">
+  <h2>Ablation</h2>
+  <p>Two design choices are tested separately, each against a variant that removes it while holding
+  everything else fixed.</p>
+
+  <table>
+    <thead><tr><th>Variant</th><th>CD<sub>L2</sub> ↓</th><th>PSNR ↑</th><th>ULIP-2 ↑</th><th>MCS ↑</th></tr></thead>
+    <tbody>
+      <tr><td>Uniform CVT <span style="color:#7a8598">(Model 2 — same budget, no saliency guidance)</span></td>
+        <td>0.0157</td><td>29.09</td><td>0.469</td><td>40.13</td></tr>
+      <tr><td>CraftsMan3D + FSQ <span style="color:#7a8598">(Model 3 — set-based encoder instead of ours)</span></td>
+        <td>0.0402</td><td>20.91</td><td>0.364</td><td>21.73</td></tr>
+      <tr class="ours"><td>Ours</td><td>0.0122</td><td>32.08</td><td>0.474</td><td>44.21</td></tr>
+    </tbody>
+  </table>
+  <div class="tnote">Both matter, but not equally. Dropping saliency guidance while <b>keeping the same
+  compression ratio</b> (Model 2) costs 3.0 dB PSNR and 4.1 MCS — the budget is spent, just in the wrong
+  places. Replacing our spatially localised encoding with a set-based one (Model 3) is far more damaging:
+  <b>11.2 dB PSNR and half the MCS</b>. Saliency guidance decides <i>where</i> tokens go; the supervoxel
+  encoding is what makes the sequence learnable at all.</div>
+
+  <figure style="margin-top:18px"><img src="assets/fig_ablation.png" alt="Ablation">
+    <figcaption><b>Ablation.</b> Two baselines against ours, each removing one design choice. Comparing the partitions <b>(a)</b> and <b>(d)</b> shows what saliency guidance buys: at the identical compression ratio, (d) concentrates small cells where the geometry is complex while (a) spends the same budget evenly — and the generated result <b>(b)</b> loses exactly the detail that budget was spent away from. <b>(c)</b> isolates the tokenizer instead of the partition: our MLLM kept intact, but the SuperVoxelVAE swapped for a set-based encoder-decoder with the same FSQ layer.</figcaption></figure>
+</section>
+
+<section id="limitations">
+  <h2>Limitations</h2>
+  <p>The method's central assumption — that a coarse saliency field predicted before generation is a good
+  guide for where to spend tokens — is also where it breaks down. Two cases are worth stating plainly.</p>
+
+  <div class="limrow">
+    <figure><img src="assets/lim_detail_1.png" alt="Ours"><figcaption><b>(a)</b> Ours</figcaption></figure>
+    <figure><img src="assets/lim_detail_2.png" alt="Ground truth"><figcaption><b>(b)</b> Ground truth</figcaption></figure>
+    <figure><img src="assets/lim_noise_1.png" alt="Noisy shape"><figcaption><b>(c)</b> A noisy shape</figcaption></figure>
+    <figure><img src="assets/lim_noise_2.png" alt="Predicted saliency"><figcaption><b>(d)</b> Its saliency</figcaption></figure>
+    <figure><img src="assets/lim_noise_3.png" alt="Supervoxel partition"><figcaption><b>(e)</b> Its partition</figcaption></figure>
+  </div>
+
+  <div class="lim">
+    <div class="lt">Detail below the saliency threshold is missed &nbsp;<span class="ref">(a, b)</span></div>
+    <div class="ld">Saliency values under <b>t = 0.1</b> are heavily coarsened, so structures that are
+    genuinely fine but not <i>salient</i> are never flagged, receive only sparse cells, and get smoothed
+    over. The ribbed tubing inside the box in <b>(b)</b> is gone in <b>(a)</b>. The failure is quiet: the
+    output is a clean, plausible shape that is simply missing something.</div>
+  </div>
+
+  <div class="lim">
+    <div class="lt">On noisy shapes the compression advantage disappears &nbsp;<span class="ref">(c, d, e)</span></div>
+    <div class="ld">The compression comes from <i>contrast</i> in the saliency field, not from detail itself.
+    On the densely perforated shape <b>(c)</b>, the predicted saliency <b>(d)</b> is salient almost
+    everywhere, so there is no contrast to exploit; the partition <b>(e)</b> degenerates towards a uniform
+    one and the token budget approaches that of a plain voxel grid.</div>
+  </div>
+</section>
+
+<section>
+  <h2>BibTeX</h2>
+<pre>@inproceedings{li2026supervoxelgpt,
+  title     = {SuperVoxelGPT: Adaptive and Ordered 3D Tokenization
+               for Autoregressive Shape Generation},
+  author    = {Li, Yuan and Zhang, Congyi and Gao, Xifeng and Guo, Xiaohu},
+  booktitle = {Proceedings of the European Conference on Computer Vision (ECCV)},
+  year      = {2026}
+}</pre>
+</section>
+
+<footer>
+  ECCV 2026 &nbsp;·&nbsp; University of Texas at Dallas &nbsp;·&nbsp; LightSpeed<br>
+  <span style="opacity:.75">Page built from the paper source and the narrated video.</span>
+</footer>
+
+</div>
