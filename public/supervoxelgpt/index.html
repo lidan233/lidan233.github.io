@@ -25,6 +25,8 @@
       transition:transform .12s}
  .btn:hover{transform:translateY(-1px)}
  .btn.g{background:#42506b}
+ .btn.soon{background:#8b93a3;cursor:default}
+ .btn.soon:hover{transform:none}
  .btn.o{background:var(--acc)}
 
  /* teaser + sections */
@@ -101,7 +103,7 @@
     <sup>2</sup>LightSpeed &nbsp; <span style="opacity:.7">(† Corresponding authors)</span></div>
   <div class="btns">
     <a class="btn" href="assets/paper.pdf">📄 Paper</a>
-    <a class="btn" href="https://github.com/lidan233/SuperVoxelGPT">&lt;/&gt; Code</a>
+    <span class="btn soon">&lt;/&gt; Code (text2shape) — coming soon</span>
     <a class="btn o" href="#video">▶ Video</a>
     <a class="btn" href="assets/poster.pdf">🖼 Poster</a>
   </div>
@@ -261,9 +263,9 @@
   <div class="limrow">
     <figure><img src="assets/lim_detail_1.png" alt="Ours"><figcaption><b>(a)</b> Ours</figcaption></figure>
     <figure><img src="assets/lim_detail_2.png" alt="Ground truth"><figcaption><b>(b)</b> Ground truth</figcaption></figure>
-    <figure><img src="assets/lim_noise_1.png" alt="Noisy shape"><figcaption><b>(c)</b> A noisy shape</figcaption></figure>
+    <figure><img src="assets/lim_noise_1.png?v=3" alt="Noisy shape"><figcaption><b>(c)</b> A noisy shape</figcaption></figure>
     <figure><img src="assets/lim_noise_2.png" alt="Predicted saliency"><figcaption><b>(d)</b> Its saliency</figcaption></figure>
-    <figure><img src="assets/lim_noise_3.png" alt="Supervoxel partition"><figcaption><b>(e)</b> Its partition</figcaption></figure>
+    <figure><img src="assets/lim_noise_3.png?v=3" alt="Supervoxel partition"><figcaption><b>(e)</b> Its partition</figcaption></figure>
   </div>
 
   <div class="lim">
@@ -271,15 +273,19 @@
     <div class="ld">Saliency values under <b>t = 0.1</b> are heavily coarsened, so structures that are
     genuinely fine but not <i>salient</i> are never flagged, receive only sparse cells, and get smoothed
     over. The ribbed tubing inside the box in <b>(b)</b> is gone in <b>(a)</b>. The failure is quiet: the
-    output is a clean, plausible shape that is simply missing something.</div>
+    output is a clean, plausible shape that is simply missing the very fine,
+    low-saliency detail it was never told to spend tokens on.</div>
   </div>
 
   <div class="lim">
     <div class="lt">On noisy shapes the compression advantage disappears &nbsp;<span class="ref">(c, d, e)</span></div>
-    <div class="ld">The compression comes from <i>contrast</i> in the saliency field, not from detail itself.
-    On the densely perforated shape <b>(c)</b>, the predicted saliency <b>(d)</b> is salient almost
-    everywhere, so there is no contrast to exploit; the partition <b>(e)</b> degenerates towards a uniform
-    one and the token budget approaches that of a plain voxel grid.</div>
+    <div class="ld">On a fur-ball-like shape <b>(c)</b>, the predicted saliency <b>(d)</b> is 1
+    almost everywhere. This is the method's degenerate case:
+    the partition <b>(e)</b> places roughly one supervoxel per occupied voxel, so the token count is
+    essentially that of uniform tokenization. The sequence runs past 10k tokens, and autoregressive
+    generation at that length is hard for two separate reasons: the VQ-VAE has to stay tolerant of
+    mistakes accumulated over far more tokens than it was trained to absorb, and a 0.5B generator is
+    well short of what a sequence that long and that complex needs.</div>
   </div>
 </section>
 
